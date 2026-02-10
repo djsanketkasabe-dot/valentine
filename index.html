@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: white;
+
+            background-image: url("bg-default.jpg");
+            background-size: cover;
+            background-position: center;
+	    background-repeat: no-repeat;
+	    background-attachment: scroll;
+            overflow: hidden;
+            transition: background-image 0.1s ease-in-out;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 40px;
+            border-radius: 20px;
+	    max-width: 90%;
+	    margin: 60px auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .yes {
+            background-color: #ff6f91;
+            color: white;
+        }
+
+        .forever {
+            background-color: #ff2e63;
+            color: white;
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            min-height: 40px;
+        }
+
+        /* 💕 Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 24px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.8);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay">
+        <h1>Will you be my Valentine? 💘</h1>
+
+        <button class="yes" onclick="chooseYes()">Yes</button>
+        <button class="forever" onclick="chooseForever()">Yes! Forever and ever and ever!</button>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        let audio = new Audio();
+        let heartInterval;
+
+        function stopMusic() {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+
+        function stopHearts() {
+            clearInterval(heartInterval);
+        }
+
+        function chooseYes() {
+            stopHearts();
+
+            document.getElementById("message").innerText =
+                "That's it? 😒💔";
+
+            document.body.style.backgroundImage = "url('bg-yes.png')";
+
+            stopMusic();
+            audio = new Audio("music-yes.mp3");
+            audio.play();
+        }
+
+        function chooseForever() {
+            document.getElementById("message").innerText =
+                "You will always be my valentine babygirl 💍❤️";
+
+            document.body.style.backgroundImage = "url('bg-forever.png')";
+
+            stopMusic();
+            audio = new Audio("music-forever.mp3");
+            audio.play();
+
+            startFloatingHearts();
+        }
+
+        function startFloatingHearts() {
+            stopHearts();
+
+            heartInterval = setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerText = "❤️";
+
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (20 + Math.random() * 30) + "px";
+                heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
